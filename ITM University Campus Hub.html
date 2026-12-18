@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ITM University Campus Hub: Clubs and Events</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F5F4F0; --surface: #FFFFFF; --ink: #1B1B22; --muted: #555560;
+  --line: rgba(27,27,34,.16); --accent: #2B3FD6; --on-accent: #FFFFFF;
+  --arts: #E8452C; --tech: #2B3FD6; --sports: #2E8B57; --culture: #D99A12; --community: #1F8A9A;
+  color-scheme: light; box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #17171C; --surface: #202028; --ink: #F1EFE8; --muted: #B0AFB8; --line: rgba(241,239,232,.18);
+    --accent: #8F9CFF; --on-accent: #101030;
+    --arts: #FF7A61; --tech: #8F9CFF; --sports: #5CC38A; --culture: #F2B134; --community: #55C5D6;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #17171C; --surface: #202028; --ink: #F1EFE8; --muted: #B0AFB8; --line: rgba(241,239,232,.18);
+  --accent: #8F9CFF; --on-accent: #101030;
+  --arts: #FF7A61; --tech: #8F9CFF; --sports: #5CC38A; --culture: #F2B134; --community: #55C5D6;
+  color-scheme: dark;
+}
+html { scroll-padding-top: env(safe-area-inset-top, 0px); scroll-behavior: smooth; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 1.0625rem/1.6 "Newsreader", Georgia, serif; }
+h1, h2, h3, .brand, .btn, nav a, .chip, .date, label { font-family: "Syne", "Helvetica Neue", Arial, sans-serif; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.wrap { width: min(1080px, 100% - 2.5rem); margin-inline: auto; }
+
+header.site { padding: 1.25rem 0; }
+header.site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.brand { font-weight: 800; font-size: 1.15rem; text-decoration: none; }
+nav { display: flex; gap: 1.5rem; }
+nav a { text-decoration: none; font-weight: 600; font-size: .95rem; color: var(--muted); }
+nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+
+.hero { padding: clamp(2rem, 7vw, 4.5rem) 0 1.5rem; }
+.hero h1 { font-size: clamp(2.6rem, 8vw, 5.4rem); line-height: .98; letter-spacing: -.035em; font-weight: 800; margin: 0 0 1.25rem; max-width: 14ch; }
+.hero p { max-width: 36rem; font-size: 1.2rem; color: var(--muted); margin: 0 0 1.75rem; }
+.search { display: block; max-width: 38rem; }
+.search span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+input[type="search"], input[type="text"], input[type="email"] {
+  width: 100%; font: inherit; font-size: 1.15rem; padding: 1rem 1.1rem; border-radius: 8px;
+  color: var(--ink); background: var(--surface); border: 2px solid var(--ink);
+}
+input:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent); }
+
+.filters { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.25rem 0 .5rem; padding: 0; list-style: none; }
+.chip {
+  font-weight: 700; font-size: .92rem; padding: .5rem 1rem; border-radius: 999px; cursor: pointer;
+  background: transparent; color: var(--ink); border: 2px solid var(--line);
+}
+.chip:hover { border-color: var(--ink); }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.status { color: var(--muted); font-size: .98rem; margin: .75rem 0 0; min-height: 1.5em; }
+
+section { padding: clamp(2.5rem, 6vw, 4rem) 0; }
+section h2 { font-size: clamp(1.7rem, 4vw, 2.5rem); letter-spacing: -.025em; line-height: 1.1; margin: 0 0 1.5rem; font-weight: 800; }
+.band { background: var(--surface); }
+
+/* Clubs */
+.clubs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem 2.5rem; list-style: none; margin: 0; padding: 0; }
+.club { border-left: 6px solid var(--c, var(--ink)); padding: .25rem 0 .25rem 1.1rem; }
+.club h3 { margin: 0 0 .2rem; font-size: 1.25rem; letter-spacing: -.01em; }
+.club p { margin: 0 0 .5rem; color: var(--muted); }
+.meta { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; font-size: .95rem; }
+.tag { font-family: "Syne", Arial, sans-serif; font-weight: 800; color: var(--c, var(--ink)); }
+.arts { --c: var(--arts); } .tech { --c: var(--tech); } .sports { --c: var(--sports); }
+.culture { --c: var(--culture); } .community { --c: var(--community); }
+
+/* Events */
+.events { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+.event { display: grid; grid-template-columns: 5.5rem 1fr auto; gap: 1.5rem; align-items: center; padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
+.date { font-weight: 800; line-height: 1; }
+.date b { display: block; font-size: 2.1rem; letter-spacing: -.03em; }
+.date span { font-size: .88rem; font-weight: 600; color: var(--muted); }
+.event h3 { margin: 0 0 .1rem; font-size: 1.15rem; }
+.event p { margin: 0; color: var(--muted); font-size: .98rem; }
+.empty { padding: 1.25rem 0; color: var(--muted); }
+.empty button { font: inherit; text-decoration: underline; background: none; border: 0; color: var(--accent); cursor: pointer; padding: 0; }
+
+/* Start a club */
+.start { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 4rem); align-items: start; }
+.start p { margin: 0 0 1rem; max-width: 32rem; }
+ol.steps { margin: 0; padding-left: 1.2rem; display: grid; gap: .8rem; }
+ol.steps b { font-family: "Syne", Arial, sans-serif; }
+.btn { display: inline-block; padding: .85rem 1.5rem; border-radius: 999px; font-weight: 800; text-decoration: none; background: var(--accent); color: var(--on-accent); }
+.btn:hover { filter: brightness(1.1); }
+
+footer { padding: 2rem 0 2.5rem; color: var(--muted); font-size: .95rem; border-top: 1px solid var(--line); }
+footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+
+@media (max-width: 720px) {
+  .clubs, .start { grid-template-columns: 1fr; }
+  .event { grid-template-columns: 4rem 1fr; gap: 1rem; }
+  .event .tag { grid-column: 2; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top">ITM University Campus Hub</a>
+    <nav aria-label="Main">
+      <a href="#clubs">Clubs</a>
+      <a href="#events">Events</a>
+      <a href="#start">Start a club</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <h1>Find your people at ITM.</h1>
+      <p>Browse student clubs, see what’s happening this week and find a group to join. Search by name, interest or day.</p>
+      <label class="search"><span>Search clubs and events</span>
+        <input type="search" id="q" placeholder="Try “painting”, “coding” or “Wednesday”" autocomplete="off">
+      </label>
+      <ul class="filters" id="filters" aria-label="Filter by category"></ul>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <section id="clubs">
+    <div class="wrap">
+      <h2>Clubs</h2>
+      <ul class="clubs" id="clubList"></ul>
+      <div class="empty" id="clubEmpty" hidden>No clubs match your search. <button type="button" class="reset">Clear filters</button></div>
+    </div>
+  </section>
+
+  <section id="events" class="band">
+    <div class="wrap">
+      <h2>Upcoming events</h2>
+      <ul class="events" id="eventList"></ul>
+      <div class="empty" id="eventEmpty" hidden>No events match your search. <button type="button" class="reset">Clear filters</button></div>
+    </div>
+  </section>
+
+  <section id="start">
+    <div class="wrap start">
+      <div>
+        <h2>Start a club</h2>
+        <p>Have an interest nobody on campus is covering yet? You can start a club with a small group of students.</p>
+        <a class="btn" href="mailto:clubs@youruniversity.edu">Email the student affairs team</a>
+      </div>
+      <ol class="steps">
+        <li><b>Find 5 students</b> who want to join, and one faculty advisor.</li>
+        <li><b>Write a short plan</b> covering what you’ll do and when you’ll meet.</li>
+        <li><b>Submit it</b> to student affairs and get your listing on this page.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 ITM University Campus Hub</span>
+    <span>clubs@youruniversity.edu</span>
+  </div>
+</footer>
+
+<script>
+var CATS = [
+  { id: 'all', label: 'All' }, { id: 'arts', label: 'Arts' }, { id: 'tech', label: 'Tech' },
+  { id: 'sports', label: 'Sports' }, { id: 'culture', label: 'Culture' }, { id: 'community', label: 'Community' }
+];
+var CLUBS = [
+  { n: 'Indoor Arts Club', c: 'arts', d: 'Life drawing, painting and printmaking in the studio. Supplies provided.', t: 'Wednesdays, 5:30 pm', p: 'Art studio' },
+  { n: 'Coding Club', c: 'tech', d: 'Weekly build nights, hackathon prep and peer code reviews for all levels.', t: 'Thursdays, 5:00 pm', p: 'Computer lab' },
+  { n: 'Robotics Club', c: 'tech', d: 'Design and build robots for inter-college competitions.', t: 'Saturdays, 10:00 am', p: 'Workshop' },
+  { n: 'Cricket Club', c: 'sports', d: 'Nets practice, friendly matches and inter-department tournaments.', t: 'Tuesdays and Fridays, 4:30 pm', p: 'Main ground' },
+  { n: 'Music Society', c: 'culture', d: 'Jam sessions, band formation and open-mic nights for singers and players.', t: 'Mondays, 6:00 pm', p: 'Auditorium annex' },
+  { n: 'Debate and Quiz Club', c: 'culture', d: 'Practice debates, general-knowledge quizzes and public speaking drills.', t: 'Fridays, 3:30 pm', p: 'Seminar hall' },
+  { n: 'Photography Club', c: 'arts', d: 'Photo walks, editing workshops and an annual campus exhibition.', t: 'Sundays, 9:00 am', p: 'Meets at main gate' },
+  { n: 'Volunteer Corps', c: 'community', d: 'Blood drives, tree planting and teaching programs with local schools.', t: 'Second Saturday monthly', p: 'Student affairs office' }
+];
+var EVENTS = [
+  { d: 6, m: 'Dec', w: 'Sun', n: 'Autumn photo walk', cl: 'Photography Club', c: 'arts', p: 'Main gate, 9:00 am' },
+  { d: 9, m: 'Dec', w: 'Wed', n: 'Life drawing open night', cl: 'Indoor Arts Club', c: 'arts', p: 'Art studio, 5:30 pm' },
+  { d: 12, m: 'Dec', w: 'Sat', n: '12-hour campus hackathon', cl: 'Coding Club', c: 'tech', p: 'Computer lab, 9:00 am' },
+  { d: 16, m: 'Dec', w: 'Wed', n: 'Inter-department cricket final', cl: 'Cricket Club', c: 'sports', p: 'Main ground, 3:00 pm' },
+  { d: 19, m: 'Dec', w: 'Sat', n: 'Winter blood donation drive', cl: 'Volunteer Corps', c: 'community', p: 'Health centre, 10:00 am' },
+  { d: 9, m: 'Jan', w: 'Sat', n: 'Open mic and gallery night', cl: 'Music Society and Indoor Arts Club', c: 'culture', p: 'Auditorium annex, 6:00 pm' }
+];
+var state = { cat: 'all', q: '' };
+var $ = function (id) { return document.getElementById(id); };
+var catLabel = function (id) { return CATS.filter(function (x) { return x.id === id; })[0].label; };
+
+function el(tag, cls, text) {
+  var e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text) e.textContent = text;
+  return e;
+}
+function matches(item, fields) {
+  if (state.cat !== 'all' && item.c !== state.cat) return false;
+  var q = state.q.trim().toLowerCase();
+  return !q || fields.join(' ').toLowerCase().indexOf(q) !== -1;
+}
+function render() {
+  var cl = $('clubList'), ev = $('eventList');
+  cl.textContent = ''; ev.textContent = '';
+  var nc = 0, ne = 0;
+  CLUBS.forEach(function (c) {
+    if (!matches(c, [c.n, c.d, c.t, c.p, catLabel(c.c)])) return;
+    nc++;
+    var li = el('li', 'club ' + c.c);
+    li.appendChild(el('h3', '', c.n));
+    li.appendChild(el('p', '', c.d));
+    var m = el('div', 'meta');
+    m.appendChild(el('span', 'tag', catLabel(c.c)));
+    m.appendChild(el('span', '', c.t));
+    m.appendChild(el('span', '', c.p));
+    li.appendChild(m); cl.appendChild(li);
+  });
+  EVENTS.forEach(function (e) {
+    if (!matches(e, [e.n, e.cl, e.p, e.w, e.m, catLabel(e.c)])) return;
+    ne++;
+    var li = el('li', 'event ' + e.c);
+    var dt = el('div', 'date');
+    dt.appendChild(el('b', '', String(e.d)));
+    dt.appendChild(el('span', '', e.w + ', ' + e.m));
+    var mid = el('div');
+    mid.appendChild(el('h3', '', e.n));
+    mid.appendChild(el('p', '', e.cl + ', ' + e.p));
+    li.appendChild(dt); li.appendChild(mid); li.appendChild(el('span', 'tag', catLabel(e.c)));
+    ev.appendChild(li);
+  });
+  $('clubEmpty').hidden = nc > 0;
+  $('eventEmpty').hidden = ne > 0;
+  $('status').textContent = 'Showing ' + nc + (nc === 1 ? ' club' : ' clubs') + ' and ' + ne + (ne === 1 ? ' event' : ' events') + '.';
+}
+function drawChips() {
+  var f = $('filters'); f.textContent = '';
+  CATS.forEach(function (c) {
+    var li = document.createElement('li');
+    var b = el('button', 'chip', c.label);
+    b.type = 'button';
+    b.setAttribute('aria-pressed', String(state.cat === c.id));
+    b.addEventListener('click', function () { state.cat = c.id; drawChips(); render(); });
+    li.appendChild(b); f.appendChild(li);
+  });
+}
+$('q').addEventListener('input', function (e) { state.q = e.target.value; render(); });
+Array.prototype.forEach.call(document.querySelectorAll('.reset'), function (b) {
+  b.addEventListener('click', function () { state = { cat: 'all', q: '' }; $('q').value = ''; drawChips(); render(); });
+});
+drawChips(); render();
+</script>
+</body>
+</html>
